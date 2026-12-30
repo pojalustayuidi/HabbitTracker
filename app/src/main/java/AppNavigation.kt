@@ -1,3 +1,4 @@
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -9,119 +10,249 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.habbittracker.presentation.habits.HabitViewModel
 import com.example.habbittracker.data.local.HabitDatabase
 import com.example.habbittracker.data.local.SharedPrefsHelper
 import com.example.habbittracker.data.local.TokenManager
+import com.example.habbittracker.data.remote.RetrofitClient
 import com.example.habbittracker.data.repository.AuthRepository
 import com.example.habbittracker.data.repository.HabitRepository
 import com.example.habbittracker.presentation.auth.AuthViewModel
 import com.example.habbittracker.presentation.auth.AuthViewModelFactory
 import com.example.habbittracker.presentation.auth.HabitViewModelFactory
+import com.example.habbittracker.presentation.habits.HabitViewModel
 import com.example.habbittracker.ui.screens.HabitConfigScreen
 import com.example.habbittracker.ui.screens.HabitSection
 import com.example.habbittracker.ui.screens.HomeScreen
 import com.example.habbittracker.ui.screens.LoginScreen
 import com.example.habbittracker.ui.screens.RegisterScreen
-
-// import com.example.habbittracker.ui.screens.WelcomeScreen // TODO: вернуть вместе с блоком welcome ниже
+import com.example.habbittracker.ui.screens.WelcomeScreen
 
 @Composable
-fun CoinHabitApp(modifier: Modifier = Modifier) {
+fun CoinHabitApp(
+    modifier: Modifier = Modifier
+) {
     val navController = rememberNavController()
     val context = LocalContext.current
-    val database = HabitDatabase.getDatabase(context)
-    val prefsHelper = SharedPrefsHelper(context)
-    val repository = HabitRepository(
-        database.habitDao(),
-        prefsHelper,
-        HabitApi = com.example.habbittracker.data.remote.RetrofitClient.habitApi
+
+    // Data layer
+
+    val database = remember(context) {
+        HabitDatabase.getDatabase(context)
+    }
+
+    val prefsHelper = remember(context) {
+        SharedPrefsHelper(context)
+    }
+
+    val tokenManager = remember(context) {
+        TokenManager(context)
+    }
+
+    val habitRepository = remember(database, prefsHelper) {
+        HabitRepository(
+            database.habitDao(),
+            prefsHelper,
+            HabitApi = RetrofitClient.habitApi
+        )
+    }
+
+    val authRepository = remember(tokenManager) {
+        AuthRepository(tokenManager)
+    }
+
+    // Presentation layer
+
+    val habitFactory = remember(habitRepository, tokenManager) {
+        HabitViewModelFactory(
+            habitRepository,
+            tokenManager
+        )
+    }
+
+    val sharedViewModel: HabitViewModel = viewModel(
+        factory = habitFactory
     )
-    val tokenManager = remember { TokenManager(context) }
 
-    val factory = HabitViewModelFactory(repository, tokenManager)
-    val sharedViewModel: HabitViewModel = viewModel(factory = factory)
+    val authFactory = remember(authRepository, tokenManager) {
+        AuthViewModelFactory(
+            authRepository,
+            tokenManager
+        )
+    }
 
-    //data layer
-    val authRepository = remember { AuthRepository(tokenManager) }
-    val authFactory = AuthViewModelFactory(authRepository, tokenManager)
-    val authViewModel: AuthViewModel = viewModel(factory = authFactory)
-    val token by tokenManager.getToken.collectAsState(initial = "loading")
+    val authViewModel: AuthViewModel = viewModel(
+        factory = authFactory
+    )
+
+    val token by tokenManager.getToken.collectAsState(
+        initial = "loading"
+    )
+
+    // Navigation
 
     NavHost(
         navController = navController,
-        // TODO: вернуть на startDestination = if (sharedViewModel.isOnboardingCompleted()) "home" else "welcome"
         startDestination = "splash_screen"
     ) {
-        /*
-        composable("welcome") {
-            WelcomeScreen(onNavigateToHome = {
-                navController.navigate("register_screen") {
-                    popUpTo("welcome") { inclusive = true }
-                }
-            })
-        }
-        */
+
+        // Splash Screen
+
         composable("splash_screen") {
-            if (token == "loading") {
-            } else {
-                LaunchedEffect(token) {
-                    if (token.isNullOrEmpty()) {
-                        navController.navigate("register_screen") {
-                            popUpTo("splash_screen") { inclusive = true }
-                        }
+
+            LaunchedEffect(token) {
+
+                if (token != "loading") {
+
+                    val destination = if (token.isNullOrEmpty()) {
+                        "welcome"
                     } else {
-                        navController.navigate("home") {
-                            popUpTo("splash_screen") { inclusive = true }
+                        "home"
+                    }
+
+                    navController.navigate(destination) {
+                        popUpTo("splash_screen") {
+                            inclusive = true
                         }
+
+                        launchSingleTop = true
                     }
                 }
             }
         }
-        composable("register_screen") {
-            RegisterScreen(
-                viewModel = authViewModel,
-                onNextClick = {
-                    navController.navigate("habit_section")
+
+        // Welcome Screen
+
+        composable("welcome") {
+
+            WelcomeScreen(
+                modifier = modifier,
+
+                onRegisterClick = {
+                    authViewModel.resetState()
+
+                    navController.navigate("register_screen") {
+                        launchSingleTop = true
+                    }
                 },
-                onLoginClick = { navController.navigate("login_screen") }
-            )
-        }
-        composable("login_screen") {
-            LoginScreen(
-                viewModel = authViewModel,
-                onNextClick = {
-                    navController.navigate("habit_section")
-                },
-                onRegisterClick = { navController.navigate("register_screen") }
-            )
-        }
-        composable("habit_section") {
-            HabitSection(
-                viewModel = sharedViewModel,
-                onNextClick = {
-                    navController.navigate("habit_config")
-                },
-            )
-        }
-        composable("habit_config") {
-            HabitConfigScreen(
-                viewModel = sharedViewModel,
-                onFinishClick = {
-                    sharedViewModel.completeOnboarding()
-                    navController.navigate("home") {
-                        // TODO: вернуть popUpTo("welcome") вместе с блоком welcome выше
-                        popUpTo("register_screen") { inclusive = true }
+
+                onLoginClick = {
+                    authViewModel.resetState()
+
+                    navController.navigate("login_screen") {
+                        launchSingleTop = true
                     }
                 }
             )
         }
+
+        // Registration Screen
+
+        composable("register_screen") {
+
+            RegisterScreen(
+                viewModel = authViewModel,
+
+                onNextClick = {
+                    navController.navigate("habit_section") {
+                        popUpTo("welcome") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                },
+
+                onLoginClick = {
+                    authViewModel.resetState()
+
+                    navController.navigate("login_screen") {
+                        popUpTo("welcome") {
+                            inclusive = false
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        // Login Screen
+
+        composable("login_screen") {
+
+            LoginScreen(
+                viewModel = authViewModel,
+
+                onNextClick = {
+                    navController.navigate("habit_section") {
+                        popUpTo("welcome") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                },
+
+                onRegisterClick = {
+                    authViewModel.resetState()
+
+                    navController.navigate("register_screen") {
+                        popUpTo("welcome") {
+                            inclusive = false
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        // Habit Selection Screen
+
+        composable("habit_section") {
+
+            HabitSection(
+                viewModel = sharedViewModel,
+
+                onNextClick = {
+                    navController.navigate("habit_config") {
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        // Habit Configuration Screen
+
+        composable("habit_config") {
+
+            HabitConfigScreen(
+                viewModel = sharedViewModel,
+
+                onFinishClick = {
+                    sharedViewModel.completeOnboarding()
+
+                    navController.navigate("home") {
+                        popUpTo("habit_section") {
+                            inclusive = true
+                        }
+
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
+        // Home Screen
+
         composable("home") {
+
             HomeScreen(
                 viewModel = sharedViewModel,
+
                 onAddHabitClick = {
                     navController.navigate("habit_section") {
-                        popUpTo("register_screen") { inclusive = true }
+                        launchSingleTop = true
                     }
                 }
             )

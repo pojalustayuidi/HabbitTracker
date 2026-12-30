@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">Habbit Tracker</string>
+    <string name="app_name">CoinHabit</string>
+    <string name="welcome_title">Каждый день в плюс</string>
+    <string name="welcome_description">Меняй привычки и смотри, сколько остаётся на мечту</string>
+    <string name="welcome_start">Начать</string>
+    <string name="welcome_has_account">Уже есть аккаунт?</string>
+    <string name="welcome_login">Войти</string>
+    <string name="welcome_guest">Продолжить как гость</string>
 </resources>
