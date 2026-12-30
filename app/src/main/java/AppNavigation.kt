@@ -147,13 +147,24 @@ fun CoinHabitApp(
 
         // Registration Screen
 
+        // Registration Screen
         composable("register_screen") {
 
             RegisterScreen(
                 viewModel = authViewModel,
 
+                // Возвращение на Welcome
+                onBackClick = {
+                    authViewModel.resetState()
+
+                    navController.popBackStack()
+                },
+
+                // Успешная регистрация
                 onNextClick = {
+
                     navController.navigate("habit_section") {
+
                         popUpTo("welcome") {
                             inclusive = true
                         }
@@ -162,10 +173,13 @@ fun CoinHabitApp(
                     }
                 },
 
+                // Переход к авторизации
                 onLoginClick = {
+
                     authViewModel.resetState()
 
                     navController.navigate("login_screen") {
+
                         popUpTo("welcome") {
                             inclusive = false
                         }
