@@ -131,6 +131,7 @@ fun CoinHabitApp(
                     authViewModel.resetState()
 
                     navController.navigate("register_screen") {
+                        popUpTo(navController.graph.id) { inclusive = false }
                         launchSingleTop = true
                     }
                 },
@@ -146,28 +147,17 @@ fun CoinHabitApp(
         }
 
         // Registration Screen
-
-        // Registration Screen
         composable("register_screen") {
 
             RegisterScreen(
                 viewModel = authViewModel,
-
-                // Возвращение на Welcome
-                onBackClick = {
-                    authViewModel.resetState()
-
-                    navController.popBackStack()
-                },
 
                 // Успешная регистрация
                 onNextClick = {
 
                     navController.navigate("habit_section") {
 
-                        popUpTo("welcome") {
-                            inclusive = true
-                        }
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
@@ -180,9 +170,7 @@ fun CoinHabitApp(
 
                     navController.navigate("login_screen") {
 
-                        popUpTo("welcome") {
-                            inclusive = false
-                        }
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
@@ -199,9 +187,7 @@ fun CoinHabitApp(
 
                 onNextClick = {
                     navController.navigate("habit_section") {
-                        popUpTo("welcome") {
-                            inclusive = true
-                        }
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
@@ -211,10 +197,7 @@ fun CoinHabitApp(
                     authViewModel.resetState()
 
                     navController.navigate("register_screen") {
-                        popUpTo("welcome") {
-                            inclusive = false
-                        }
-
+                        popUpTo(navController.graph.id) { inclusive = false }
                         launchSingleTop = true
                     }
                 }

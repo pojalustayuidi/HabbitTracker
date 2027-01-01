@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:viewportWidth="408" android:viewportHeight="184" android:width="102dp" android:height="46dp">
+<group android:translateX="208" android:translateY="0">
+<group android:translateX="0" android:translateY="0">
+<path android:pathData="M-185 27 C-146 -4 -43 38 39 82 Q117 24 164 24 C189 24 188 52 172 72 C170 102 161 124 146 141 Q136 154.186 142.74 164.371 Q127.814 172.371 111 160.241 Q78 128 39 117 C-2 121 -54 161 -131 166 C-166 168 -201 131 -202 76 Q-204 48 -185 27Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="16" android:endX="-14" android:endY="173"><item android:offset="0" android:color="#4a1f82"/><item android:offset="0.25" android:color="#613092"/><item android:offset="0.5" android:color="#8341bc"/><item android:offset="0.75" android:color="#632c92"/><item android:offset="1" android:color="#41215b"/></gradient></aapt:attr></path>
+<path android:pathData="M-185 27 C-146 -4 -43 38 39 82 Q117 24 164 24 C189 24 188 52 172 72 C170 102 161 124 146 141 Q136 154.186 142.74 164.371 Q127.814 172.371 111 160.241 Q78 128 39 117 C-2 121 -54 161 -131 166 C-166 168 -201 131 -202 76 Q-204 48 -185 27Z" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="4.5" android:strokeColor="#43204c"/>
+<group android:translateX="0" android:translateY="0">
+<clip-path android:pathData="M-185 27 C-146 -4 -43 38 39 82 Q117 24 164 24 C189 24 188 52 172 72 C170 102 161 124 146 141 Q136 154.186 142.74 164.371 Q127.814 172.371 111 160.241 Q78 128 39 117 C-2 121 -54 161 -131 166 C-166 168 -201 131 -202 76 Q-204 48 -185 27Z"/>
+<path android:pathData="M-212 73 C-138 -40 -37 89 36 95 C-82 105 -136 25 -212 135Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="38" android:endX="0" android:endY="106"><item android:offset="0" android:color="#341437"/><item android:offset="0.5" android:color="#99471853"/><item android:offset="1" android:color="#115d1e73"/></gradient></aapt:attr></path>
+<path android:pathData="M-158 152 C-72 141 -52 104 35 102 C-31 114 -63 156 -152 164Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="-150" android:startY="134" android:endX="28" android:endY="95"><item android:offset="0" android:color="#67317a"/><item android:offset="0.5" android:color="#b861ce"/><item android:offset="1" android:color="#72328b"/></gradient></aapt:attr></path>
+<path android:pathData="M34 99 Q115 46 182 38 Q165 86 166 122 C147 190 135 160 110 155 Q83 123 34 115Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="55" android:startY="85" android:endX="180" android:endY="120"><item android:offset="0" android:color="#4f2174"/><item android:offset="0.5" android:color="#813fc1"/><item android:offset="1" android:color="#bc79f0"/></gradient></aapt:attr></path>
+<path android:pathData="M36 103 Q98 74 180 47 L180 73 Q112 73 36 103Z" android:fillColor="#6b39173f"/>
+<path android:pathData="M39 106 C76 107 146 121 149.74 167.371 L128 168 Q132 142.371 39 106Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="109" android:endX="0" android:endY="166"><item android:offset="0" android:color="#783487"/><item android:offset="1" android:color="#cd61b8"/></gradient></aapt:attr></path>
+<path android:pathData="M136.74 166.371 Q111 121 45 110 Q127 132 136.74 166.371Z" android:fillColor="#e180cc"/>
+<path android:pathData="M-130 165 C-52 158 -4 117 47 114" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="7" android:strokeColor="#7630113f"/>
+<path android:pathData="M170 58 C173 117 130 147 141.74 161.371" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="6" android:strokeColor="#ccffac9a"/>
+</group>
+<path android:pathData="M-198 94 C-194 34 -124 26 -68 48 Q-9 68 39 89 C88 53 131 26 167 20 C186 16 197 38 181 62 C170 41 98 79 42 108 C-10 97 -121 39 -170 81 Q-179 88 -181 108 Q-196 107 -198 94Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="-18" android:startY="10" android:endX="-22" android:endY="96"><item android:offset="0" android:color="#cb6adb"/><item android:offset="0.333" android:color="#9b4fc7"/><item android:offset="0.667" android:color="#76319b"/><item android:offset="1" android:color="#622582"/></gradient></aapt:attr></path>
+<path android:pathData="M-198 94 C-194 34 -124 26 -68 48 Q-9 68 39 89 C88 53 131 26 167 20 C186 16 197 38 181 62 C170 41 98 79 42 108 C-10 97 -121 39 -170 81 Q-179 88 -181 108 Q-196 107 -198 94Z" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3.4" android:strokeColor="#552067"/>
+<path android:pathData="M-196 96 Q-192 42 -121 52 Q-89 55 -64 66 C-141 45 -184 80 -182 103Z" android:fillColor="#4a1f64"/>
+<path android:pathData="M-143 40 C-70 31 -22 77 40 95 C80 63 144 25 167 25 C184 22 188 39 181 52 Q180 16 44 100 C-29 87 -94 32 -143 40Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="-139" android:startY="25" android:endX="186" android:endY="25"><item android:offset="0" android:color="#00ca68d1"/><item android:offset="0.25" android:color="#e98aed"/><item android:offset="0.5" android:color="#b15bd1"/><item android:offset="0.75" android:color="#d475e1"/><item android:offset="1" android:color="#ffabad"/></gradient></aapt:attr></path>
+<path android:pathData="M-139 35 Q-102 28 -21 64" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3" android:strokeColor="#99f298dc"/>
+<path android:pathData="M65 70 C109 42 153 20 169 20 Q189 18 188 41" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="3.5" android:strokeColor="#ffca9e"/>
+<group android:translateX="0" android:translateY="0">
+<clip-path android:pathData="M-185 27 C-146 -4 -43 38 39 82 Q117 24 164 24 C189 24 188 52 172 72 C170 102 161 124 146 141 Q136 154.186 142.74 164.371 Q127.814 172.371 111 160.241 Q78 128 39 117 C-2 121 -54 161 -131 166 C-166 168 -201 131 -202 76 Q-204 48 -185 27Z"/>
+<path android:pathData="M-127 154 Q-79 151 -43 134 Q5 111 38 107 Q95 109 137 152" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="2.45" android:strokeColor="#7dffce82"/>
+</group>
+<group android:translateX="39.604" android:translateY="98.281">
+<path android:pathData="M26 5 A26 26 0 0 1 -26 5 A26 26 0 0 1 26 5 Z" android:fillColor="#49321236"/>
+<path android:pathData="M24 1 A24 24 0 0 1 -24 1 A24 24 0 0 1 24 1 Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="-22" android:endX="0" android:endY="25"><item android:offset="0" android:color="#4e2452"/><item android:offset="1" android:color="#6e2d88"/></gradient></aapt:attr></path>
+<path android:pathData="M22 -1 A22 22 0 0 1 -22 -1 A22 22 0 0 1 22 -1 Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="-23" android:endX="0" android:endY="21"><item android:offset="0" android:color="#783696"/><item android:offset="1" android:color="#c157b4"/></gradient></aapt:attr></path>
+<group android:translateX="1" android:translateY="5">
+<group android:scaleX="52" android:scaleY="48">
+<path android:pathData="M1 0 A1 1 0 0 1 -1 0 A1 1 0 0 1 1 0 Z" ><aapt:attr name="android:fillColor"><gradient android:type="radial" android:centerX="0" android:centerY="0" android:gradientRadius="1"><item android:offset="0" android:color="#aa2b1039"/><item android:offset="1" android:color="#002b1039"/></gradient></aapt:attr></path>
+</group>
+</group>
+<group android:translateX="0" android:translateY="4">
+<group android:scaleX="30" android:scaleY="35">
+<path android:pathData="M 0 -1 C 0.12 -1 0.17 -0.48 0.34 -0.31 C 0.51 -0.14 1 -0.105 1 0 C 1 0.12 0.5 0.15 0.32 0.34 C 0.15 0.51 0.11 1 0 1 C -0.11 1 -0.15 0.51 -0.32 0.34 C -0.5 0.15 -1 0.12 -1 0 C -1 -0.105 -0.51 -0.14 -0.34 -0.31 C -0.17 -0.48 -0.12 -1 0 -1Z" android:fillColor="#934350"/>
+<path android:pathData="M 0 -1 C 0.12 -1 0.17 -0.48 0.34 -0.31 C 0.51 -0.14 1 -0.105 1 0 C 1 0.12 0.5 0.15 0.32 0.34 C 0.15 0.51 0.11 1 0 1 C -0.11 1 -0.15 0.51 -0.32 0.34 C -0.5 0.15 -1 0.12 -1 0 C -1 -0.105 -0.51 -0.14 -0.34 -0.31 C -0.17 -0.48 -0.12 -1 0 -1Z" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="0.13" android:strokeColor="#4a1e45"/>
+</group>
+</group>
+<group android:translateX="0" android:translateY="0">
+<group android:scaleX="29" android:scaleY="34">
+<path android:pathData="M 0 -1 C 0.12 -1 0.17 -0.48 0.34 -0.31 C 0.51 -0.14 1 -0.105 1 0 C 1 0.12 0.5 0.15 0.32 0.34 C 0.15 0.51 0.11 1 0 1 C -0.11 1 -0.15 0.51 -0.32 0.34 C -0.5 0.15 -1 0.12 -1 0 C -1 -0.105 -0.51 -0.14 -0.34 -0.31 C -0.17 -0.48 -0.12 -1 0 -1Z" ><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="-0.5" android:startY="-1" android:endX="0.3" android:endY="1"><item android:offset="0" android:color="#fffbab"/><item android:offset="0.333" android:color="#ffde58"/><item android:offset="0.667" android:color="#ffa328"/><item android:offset="1" android:color="#cc591c"/></gradient></aapt:attr></path>
+<path android:pathData="M 0 -1 C 0.12 -1 0.17 -0.48 0.34 -0.31 C 0.51 -0.14 1 -0.105 1 0 C 1 0.12 0.5 0.15 0.32 0.34 C 0.15 0.51 0.11 1 0 1 C -0.11 1 -0.15 0.51 -0.32 0.34 C -0.5 0.15 -1 0.12 -1 0 C -1 -0.105 -0.51 -0.14 -0.34 -0.31 C -0.17 -0.48 -0.12 -1 0 -1Z" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="0.09" android:strokeColor="#8c3832"/>
+<group android:translateX="0" android:translateY="0">
+<clip-path android:pathData="M 0 -1 C 0.12 -1 0.17 -0.48 0.34 -0.31 C 0.51 -0.14 1 -0.105 1 0 C 1 0.12 0.5 0.15 0.32 0.34 C 0.15 0.51 0.11 1 0 1 C -0.11 1 -0.15 0.51 -0.32 0.34 C -0.5 0.15 -1 0.12 -1 0 C -1 -0.105 -0.51 -0.14 -0.34 -0.31 C -0.17 -0.48 -0.12 -1 0 -1Z"/>
+<path android:pathData="M0 0 L0 -1.05 L1.15 0Z" android:fillColor="#fffad1"/>
+<path android:pathData="M0 0 L0 1.15 L-1.08 0Z" android:fillColor="#ffc34b"/>
+<path android:pathData="M0 0 L0 -1.05 L-0.31 -0.3 L-1.06 0Z" android:fillColor="#ffe584"/>
+<path android:pathData="M-1 -0.01 Q-0.23 -0.21 -0.17 -0.56 L0 -1 L0.19 -0.45 Q0.24 -0.18 0.98 -0.04" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeWidth="0.095" android:strokeColor="#fff6af"/>
+</group>
+</group>
+</group>
+</group>
+</group>
+</group>
+</vector>

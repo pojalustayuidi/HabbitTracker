@@ -1846,7 +1846,7 @@ function createController(){
     if(still||(abs(p[name]-target)<.0025&&abs(v[name])<.059)){p[name]=target;v[name]=0}
   }
   function tick(delta,still=false){
-    const step=clamp(Number.isFinite(delta)?delta:0,0,.085)
+    const step=clamp(Number.isFinite(delta)?delta:0,0,.04)
     clock=still?0:(clock+step)%beat
     if(one&&leaving){
       const length=destination==='cover'||destination==='peek'?.14:one==='win'?.292:.236
@@ -1868,9 +1868,9 @@ function createController(){
     const transit=wait||p.wait>0
     const speed=wait?15.7:hide?18:30
     follow('wait',Number(wait),speed,step,still)
-    follow('read',Number(destination==='track'),transit?speed:22,step,still)
-    follow('hide',Number(hide),transit?speed:15.8,step,still)
-    follow('peek',Number(destination==='peek'&&p.hide>.37),22,step,still)
+    follow('read',Number(destination==='track'),transit?speed:12,step,still)
+    follow('hide',Number(hide),transit?speed:9.5,step,still)
+    follow('peek',Number(destination==='peek'&&p.hide>.62),11,step,still)
     follow('weight',Number(watch&&!still&&destination==='idle'),23,step,still)
     follow('px',px,21,step,still);follow('py',py,21,step,still)
     follow('cursor',cursorTarget,16,step,still)
@@ -2444,6 +2444,7 @@ function run(t){
     c.setTransform(n/800,0,0,n/800,0,0)
     c.clearRect(0,0,800,800)
     controller.render(c,dt,false,still)
+    window.mascotReady=true
   }
   requestAnimationFrame(run)
 }
