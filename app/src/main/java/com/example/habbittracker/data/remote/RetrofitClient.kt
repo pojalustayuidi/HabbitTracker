@@ -9,9 +9,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
 
-    // Локальная разработка через adb reverse.
-    private const val AUTH_BASE_URL = "http://localhost:8080/"
-    private const val HABIT_BASE_URL = "http://localhost:8081/"
+    private const val API_BASE_URL = "https://api.coinhabit.komarovdev.ru/"
 
     private fun createRetrofit(
         baseUrl: String,
@@ -33,22 +31,17 @@ object RetrofitClient {
             .addInterceptor(AuthInterceptor(tokenManager))
             .build()
 
-        return createRetrofit(
-            baseUrl = AUTH_BASE_URL,
-            client = authenticatedClient
-        ).create(AuthApi::class.java)
+        return createAuthApi(authenticatedClient)
     }
 
-    val authApi: AuthApi by lazy {
-        createRetrofit(
-            baseUrl = AUTH_BASE_URL,
-            client = publicClient
-        ).create(AuthApi::class.java)
-    }
+    internal fun createAuthApi(client: OkHttpClient): AuthApi =
+        createRetrofit(API_BASE_URL, client).create(AuthApi::class.java)
+
+    val authApi: AuthApi by lazy { createAuthApi(publicClient) }
 
     val habitApi: HabitApi by lazy {
         createRetrofit(
-            baseUrl = HABIT_BASE_URL,
+            baseUrl = API_BASE_URL,
             client = publicClient
         ).create(HabitApi::class.java)
     }

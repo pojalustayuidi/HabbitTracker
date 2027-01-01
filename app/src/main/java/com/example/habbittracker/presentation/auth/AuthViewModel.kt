@@ -44,75 +44,59 @@ class AuthViewModel(
         nickname: String,
         password: String
     ) {
-        if (_authState.value is AuthState.Loading) return
+        if (_authState.value == AuthState.Loading || _authState.value == AuthState.Success) return
 
-        _nameError.value = null
-        _emailError.value = null
-        _passwordError.value = null
-
-        var isValid = true
-
-        if (nickname.isBlank()) {
-            _nameError.value = "Введите имя"
-            isValid = false
-        }
-
-        if (!android.util.Patterns.EMAIL_ADDRESS
-                .matcher(email)
-                .matches()
-        ) {
-            _emailError.value = "Некорректный Email"
-            isValid = false
-        }
-
-        if (password.length < 6) {
-            _passwordError.value =
-                "Пароль должен состоять минимум из 6 символов"
-            isValid = false
-        }
-
-        if (!isValid) return
+        val address = email.trim()
+        val name = nickname.trim()
+        clearServerError()
+        _nameError.value = RegistrationRules.nameError(name)
+        _emailError.value = RegistrationRules.emailError(
+            address, android.util.Patterns.EMAIL_ADDRESS.matcher(address).matches()
+        )
+        _passwordError.value = RegistrationRules.passwordError(password)
+        if (_nameError.value != null || _emailError.value != null || _passwordError.value != null) return
 
         _authState.value = AuthState.Loading
-
         viewModelScope.launch {
-            try {
-                val response = repository.register(
-                    email,
-                    nickname,
-                    password
-                )
-
-                tokenManager.saveToken(response.token)
-
-                _authState.value = AuthState.Success
-
+            val response = try {
+                repository.register(address, name, password)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: retrofit2.HttpException) {
-
-                val errorMessage = when (e.code()) {
-                    400 -> "Ошибка в данных регистрации"
-                    409 -> "Пользователь с таким email уже существует"
-                    else -> "Ошибка сервера: ${e.code()}"
+                _authState.value = when (e.code()) {
+                    400, 422 -> AuthState.Error("Проверь данные и попробуй ещё раз")
+                    401, 403 -> AuthState.Error("Сервер отклонил регистрацию (HTTP ${e.code()})")
+                    404 -> AuthState.Error("Сервис регистрации не найден (HTTP 404)")
+                    409 -> {
+                        _emailError.value = "Эта почта уже занята. Попробуй войти"
+                        AuthState.Idle
+                    }
+                    429 -> AuthState.Error("Слишком много попыток. Попробуй чуть позже")
+                    else -> AuthState.Error("Сервер временно недоступен. Попробуй позже")
                 }
-
-                _authState.value =
-                    AuthState.Error(errorMessage)
-
-            } catch (e: java.net.ConnectException) {
-
-                _authState.value = AuthState.Error(
-                    "Не удалось связаться с сервером. Попробуйте ещё раз"
-                )
-
+                return@launch
+            } catch (e: java.io.IOException) {
+                _authState.value = AuthState.Error("Нет связи с сервером. Проверь интернет и повтори попытку")
+                return@launch
             } catch (e: Exception) {
+                _authState.value = AuthState.Error("Не удалось завершить регистрацию. Попробуй войти")
+                return@launch
+            }
 
-                _authState.value = AuthState.Error(
-                    e.message ?: "Неизвестная ошибка"
-                )
+            try {
+                check(response.token.isNotBlank())
+                tokenManager.saveToken(response.token)
+                _authState.value = AuthState.Success
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _authState.value = AuthState.Error("Аккаунт создан. Не удалось сохранить сеанс. Войди снова")
             }
         }
     }
 
+    fun consumeRegistrationSuccess(): Boolean =
+        _authState.compareAndSet(AuthState.Success, AuthState.Idle)
 
     fun onLoginEmailEdited() {
         _emailError.value = null
@@ -188,7 +172,8 @@ class AuthViewModel(
             } catch (e: retrofit2.HttpException) {
 
                 val errorMessage = when (e.code()) {
-                    401, 403 -> "Неверный email или пароль"
+                    401 -> "Неверная почта или пароль"
+                    403 -> "Сервер отклонил вход (HTTP 403)"
                     404 -> "Пользователь не найден"
                     else -> "Ошибка сервера: ${e.code()}"
                 }

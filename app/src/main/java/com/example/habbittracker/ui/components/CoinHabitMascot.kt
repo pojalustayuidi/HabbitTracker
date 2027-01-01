@@ -32,19 +32,47 @@ fun CoinHabitMascot(
     nameCursor: Float = 0.5f,
     eventId: Long = 0L,
     reduceMotion: Boolean = false,
-    strokeX: Float = 0.5f
+    strokeX: Float = 0.5f,
+    registration: Boolean = false,
+    emailMode: Boolean = false,
+    onFirstFrame: () -> Unit = {}
 ) {
     AndroidView(
         modifier = modifier,
-        factory = { context -> MascotSurface(context) },
+        factory = { context -> MascotSurface(context, registration) },
         onReset = null,
-        onRelease = { it.destroy() },
-        update = { it.show(pose, if (pose == CoinPose.Stroke) strokeX else nameCursor, eventId, reduceMotion) }
+        onRelease = { it.releaseSurface() },
+        update = {
+            it.firstFrame = onFirstFrame
+            it.show(pose, if (pose == CoinPose.Stroke) strokeX else nameCursor, eventId, reduceMotion, emailMode)
+        }
     )
 }
 
 @SuppressLint("SetJavaScriptEnabled")
-private class MascotSurface(context: Context) : WebView(context) {
+private class MascotSurface(context: Context, registration: Boolean) : WebView(context) {
+    var firstFrame: () -> Unit = {}
+    private var released = false
+    private var attempts = 0
+    private val checkFrame = object : Runnable {
+        override fun run() {
+            if (released) return
+            evaluateJavascript("window.mascotReady === true") { result ->
+                if (!released) {
+                    if (result == "true") firstFrame()
+                    else if (++attempts < 80) postDelayed(this, 100L)
+                }
+            }
+        }
+    }
+
+    fun releaseSurface() {
+        released = true
+        removeCallbacks(checkFrame)
+        firstFrame = {}
+        destroy()
+    }
+
     private var ready = false
     private var desired = ""
     private var lastEvent: Long? = null
@@ -65,19 +93,26 @@ private class MascotSurface(context: Context) : WebView(context) {
         }
         webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
+                if (released) return
                 ready = true
                 applyPose()
+                post(checkFrame)
             }
         }
-        val bytes = context.assets.open("coinhabit/mascot.html")
-            .use { it.readBytes() }
-        loadData(Base64.encodeToString(bytes, Base64.NO_WRAP), "text/html", "base64")
+        if (registration) {
+            val html = context.assets.open("coinhabit/registration.html").bufferedReader().use { it.readText() }
+            loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
+        } else {
+            val bytes = context.assets.open("coinhabit/mascot.html").use { it.readBytes() }
+            loadData(Base64.encodeToString(bytes, Base64.NO_WRAP), "text/html", "base64")
+        }
     }
 
-    fun show(pose: CoinPose, cursor: Float, eventId: Long, reduceMotion: Boolean) {
+    fun show(pose: CoinPose, cursor: Float, eventId: Long, reduceMotion: Boolean, emailMode: Boolean) {
         val x = if ((pose == CoinPose.TrackName || pose == CoinPose.Stroke) && cursor.isFinite())
             cursor.coerceIn(0f, 1f) else 0.5f
-        val code = "window.reactToInput('${pose.js}', $x, $reduceMotion)"
+        val mode = if (emailMode) "mail" else pose.js
+        val code = "window.reactToInput('$mode', $x, $reduceMotion)"
         if (code == desired && eventId == lastEvent) return
         desired = code
         lastEvent = eventId

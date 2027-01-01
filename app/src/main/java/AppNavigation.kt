@@ -131,6 +131,7 @@ fun CoinHabitApp(
                     authViewModel.resetState()
 
                     navController.navigate("register_screen") {
+                        popUpTo(navController.graph.id) { inclusive = false }
                         launchSingleTop = true
                     }
                 },
@@ -146,29 +147,30 @@ fun CoinHabitApp(
         }
 
         // Registration Screen
-
         composable("register_screen") {
 
             RegisterScreen(
                 viewModel = authViewModel,
 
+                // Успешная регистрация
                 onNextClick = {
+
                     navController.navigate("habit_section") {
-                        popUpTo("welcome") {
-                            inclusive = true
-                        }
+
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
                 },
 
+                // Переход к авторизации
                 onLoginClick = {
+
                     authViewModel.resetState()
 
                     navController.navigate("login_screen") {
-                        popUpTo("welcome") {
-                            inclusive = false
-                        }
+
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
@@ -185,9 +187,7 @@ fun CoinHabitApp(
 
                 onNextClick = {
                     navController.navigate("habit_section") {
-                        popUpTo("welcome") {
-                            inclusive = true
-                        }
+                        popUpTo(navController.graph.id) { inclusive = false }
 
                         launchSingleTop = true
                     }
@@ -197,10 +197,7 @@ fun CoinHabitApp(
                     authViewModel.resetState()
 
                     navController.navigate("register_screen") {
-                        popUpTo("welcome") {
-                            inclusive = false
-                        }
-
+                        popUpTo(navController.graph.id) { inclusive = false }
                         launchSingleTop = true
                     }
                 }
